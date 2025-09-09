@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Milk Money — Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3B2F2F" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FFF9F3;
+      --ink:#3B2F2F;
+      --sub:#6a5e5e;
+      --gold:#FFD580;
+      --green:#A3D9A5;
+      --coral:#FFB3A7;
+      --card:rgba(255,255,255,0.6);
+      --blur:12px;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, #fff 10%, transparent 40%),
+        radial-gradient(800px 400px at -10% 100%, #FFEED9 0%, transparent 60%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    .app{ max-width:820px; margin:0 auto; padding:20px 16px 120px; position:relative; }
+    header{ display:flex; align-items:center; justify-content:space-between; margin:6px 0 14px; }
+    .brand{ display:flex; align-items:center; gap:10px; }
+    .logo{
+      width:36px;height:36px;border-radius:12px;
+      background: linear-gradient(145deg,#fff,#FFE7C4);
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.08);
+      position:relative;overflow:hidden;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:6px 8px 10px 8px; border-radius:10px;
+      background: radial-gradient(100px 40px at 50% 0%, #fff 0%, #fff 30%, #f9f9f9 31%, transparent 36%),
+                  radial-gradient(70px 30px at 50% 100%, #fff 0%, transparent 60%),
+                  linear-gradient(180deg,#fff 0%, #fff 40%, #fdf1df 41%, #f2d7a7 100%);
+      filter: drop-shadow(0 2px 4px rgba(255,213,128,.35));
+    }
+    h1{font-size:20px; margin:0}
+    .pill{
+      padding:10px 14px; border-radius:999px; background:rgba(59,47,47,.06);
+      color:var(--ink); font-weight:600; font-size:13px; backdrop-filter: blur(var(--blur));
+    }
+
+    .tabs{ display:flex; gap:8px; margin:8px 0 16px; flex-wrap:wrap; }
+    .tab{
+      border:none; padding:10px 14px; border-radius:12px; background:transparent;
+      color:var(--sub); font-weight:600; cursor:pointer; position:relative; overflow:hidden;
+    }
+    .tab.active{ color:var(--ink); background: rgba(255,255,255,.8); box-shadow: var(--shadow); }
+    .ripple{ position:absolute; border-radius:50%; transform:scale(0); opacity:.5; background:var(--gold); animation:ripple .6s linear; }
+    @keyframes ripple{ to{ transform:scale(8); opacity:0; } }
+
+    .card{
+      background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:var(--radius);
+      box-shadow: var(--shadow); padding:14px; margin:10px 0; backdrop-filter:blur(var(--blur));
+      opacity:0; transform:translateY(8px); animation:fadeIn .35s ease forwards;
+    }
+    @keyframes fadeIn{ to{ opacity:1; transform:translateY(0); } }
+
+    label{display:block; font-size:12px; color:var(--sub); margin:8px 2px 6px}
+    input, select, button{
+      width:100%; padding:12px 12px; border-radius:12px; border:1px solid rgba(0,0,0,.1);
+      background:#fff; font-size:14px; color:var(--ink); outline:none;
+      transition:border .2s, box-shadow .2s, transform .05s;
+    }
+    input:focus, select:focus{ box-shadow:0 0 0 3px rgba(255,213,128,.35); border-color:#F5C979; }
+    button.primary{
+      background: linear-gradient(180deg,#FFE1A6,#FFC869); border:none; font-weight:700; color:#3b2f2f;
+    }
+    button.ghost{ background:rgba(255,255,255,.7); }
+    button.warn{ background:#fff3f3; border:1px solid #ffd0d0; }
+    button:active{ transform: translateY(1px); }
+
+    .row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:560px){ .row{ grid-template-columns:1fr; } }
+
+    .status-chip{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+      background:#fff; border:1px solid rgba(0,0,0,.06); font-weight:600; font-size:12px;
+    }
+    .chip-green{ box-shadow:0 0 0 4px rgba(163,217,165,.25) inset; }
+    .chip-red{ box-shadow:0 0 0 4px rgba(255,179,167,.25) inset; }
+
+    table{ width:100%; border-collapse:collapse; }
+    th, td{ text-align:left; padding:10px 8px; border-bottom:1px dashed rgba(0,0,0,.08); font-size:13px; }
+    tfoot td{ font-weight:700; }
+
+    .totals{ display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; }
+    .total{
+      flex:1 1 180px; background:#fff; border-radius:16px; border:1px solid rgba(0,0,0,.06);
+      padding:12px; box-shadow: var(--shadow);
+    }
+    .total .big{ font-size:22px; font-weight:800; }
+    .muted{ color:var(--sub); font-size:12px; }
+
+    .bar{ height:8px; border-radius:6px; background:rgba(0,0,0,.06); overflow:hidden; margin-top:6px; }
+    .bar > div{ height:100%; width:0%; background:linear-gradient(90deg,#A3D9A5,#69c27c); border-radius:6px; transition: width .6s cubic-bezier(.22,.82,.12,.99); }
+
+    .floating{
+      position:fixed; inset:auto 16px 16px auto; z-index:10;
+      background:#3B2F2F; color:#FFD580; border:none; padding:12px 16px; border-radius:12px; box-shadow: var(--shadow);
+      font-weight:700;
+    }
+
+    .note{ font-size:12px; color:var(--sub); margin-top:8px; }
+
+    .day-badge{
+      display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:10px; font-size:12px;
+      background:#fff; border:1px solid rgba(0,0,0,.06);
+    }
+    .came{ color:#216a35; background:rgba(163,217,165,.25); }
+    .absent{ color:#7a2d2d; background:rgba(255,179,167,.25); }
+
+    .flex{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .center{ display:flex; align-items:center; gap:10px; }
+    .right{ margin-left:auto; }
+    .tiny{ font-size:11px; color:var(--sub); }
+    .pill-cta{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+      background:#fff; border:1px solid rgba(0,0,0,.06); font-weight:700; font-size:12px;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Milk Money</h1>
+          <div class="pill">Premium · Offline</div>
+        </div>
+      </div>
+      <button class="tab ghost" id="resetBtn" title="Reset data">Reset</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-view="home">Home</button>
+      <button class="tab" data-view="balance">Balance</button>
+      <button class="tab" data-view="history">History</button>
+      <button class="tab" data-view="summary">Summary</button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+
+    <!-- Home -->
+    <section class="card view" id="view-home">
+      <div class="row">
+        <div>
+          <label>Date</label>
+          <input type="date" id="date" />
+        </div>
+        <div>
+          <label>Milkman came today</label>
+          <select id="came">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="litersWrap">
+        <label>Liters delivered</label>
+        <input type="number" id="liters" min="0" step="0.1" placeholder="e.g., 1.0" />
+      </div>
+
+      <div class="row">
+        <button class="primary" id="saveBtn">Save entry</button>
+        <button class="ghost" id="quickAbsentBtn">Mark absent</button>
+      </div>
+
+      <div class="note">Tip: Use “Save entry” daily. You can edit any past date later.</div>
+    </section>
+
+    <!-- Balance -->
+    <section class="card view" id="view-balance" style="display:none">
+      <div class="row">
+        <div>
+          <label>Add payment (adds to log)</label>
+          <div class="flex">
+            <input type="number" id="paymentAmount" min="0" step="0.01" placeholder="e.g., 500" />
+            <button class="primary" id="addPaymentBtn" style="width:auto">Add</button>
+          </div>
+          <div class="tiny">Payments are summed to calculate total paid. You can also set a manual total below.</div>
+        </div>
+        <div>
+          <label>Manual total paid (overrides log)</label>
+          <div class="flex">
+            <input type="number" id="manualPaid" min="0" step="0.01" placeholder="e.g., 500" />
+            <button class="ghost" id="saveManualBtn" style="width:auto">Save manual</button>
+            <button class="ghost" id="clearManualBtn" style="width:auto">Use log</button>
+          </div>
+          <div class="tiny">If set, manual total paid is used instead of the log sum.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="flex">
+          <div class="pill-cta">Payments</div>
+          <button class="warn right" id="clearPaymentsBtn" style="width:auto">Clear all</button>
+        </div>
+        <div id="paymentsList" class="note" style="margin-top:8px">No payments yet.</div>
+        <div class="row" style="margin-top:10px">
+          <div class="total">
+            <div class="muted">Total paid used</div>
+            <div class="big" id="balTotalPaid">₹0</div>
+          </div>
+          <div class="total">
+            <div class="muted">Total cost (all time)</div>
+            <div class="big" id="balTotalCost">₹0</div>
+          </div>
+          <div class="total">
+            <div class="muted">Balance</div>
+            <div class="big" id="balVerdict">₹0</div>
+          </div>
+        </div>
+        <div class="tiny" id="balHint" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="card view" id="view-history" style="display:none">
+      <div class="row">
+        <div>
+          <label>Month</label>
+          <input type="month" id="histMonth" />
+        </div>
+        <div>
+          <label>Search date</label>
+          <input type="date" id="jumpDate" />
+        </div>
+      </div>
+
+      <div class="note" id="histInfo"></div>
+
+      <div class="card" style="margin-top:12px">
+        <table id="histTable" aria-label="History table">
+          <thead>
+            <tr>
+              <th>Date</th><th>Status</th><th>Liters</th><th>Cost</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="histRows"></tbody>
+          <tfoot>
+            <tr><td colspan="3">Month total</td><td id="histTotal">₹0</td><td></td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="card view" id="view-summary" style="display:none">
+      <div class="row">
+        <div>
+          <label>Month</label>
+          <input type="month" id="sumMonth" />
+        </div>
+        <div>
+          <label>Paid this month</label>
+          <input type="number" id="paid" min="0" step="0.01" value="0" />
+        </div>
+      </div>
+
+      <div class="totals">
+        <div class="total">
+          <div class="muted">Total liters</div>
+          <div class="big" id="tLiters">0</div>
+          <div class="bar"><div id="litersBar"></div></div>
+        </div>
+        <div class="total">
+          <div class="muted">Total cost</div>
+          <div class="big" id="tCost">₹0</div>
+          <div class="bar"><div id="costBar"></div></div>
+        </div>
+        <div class="total">
+          <div class="muted">Outstanding</div>
+          <div class="big" id="tDue">₹0</div>
+          <div class="bar"><div id="dueBar"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="muted" style="margin-bottom:8px">Absent days</div>
+        <div id="absentList"></div>
+      </div>
+
+      <div class="row">
+        <button class="primary" id="shareBtn">Share summary</button>
+        <button class="ghost" id="exportBtn">Export CSV</button>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="card view" id="view-settings" style="display:none">
+      <div class="row">
+        <div>
+          <label>Price per liter (₹)</label>
+          <input type="number" id="rate" min="0" step="0.01" />
+        </div>
+        <div>
+          <label>Default liters per day</label>
+          <input type="number" id="defaultLiters" min="0" step="0.1" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="savePrefsBtn">Save settings</button>
+        <button class="ghost" id="resetMonthBtn">Clear current month</button>
+      </div>
+      <div class="note">You can change rate anytime. Past days will recalc using the day’s saved rate.</div>
+    </section>
+  </div>
+
+  <button class="floating" id="summaryFab">Final reading</button>
+
+  <script>
+    // Storage keys
+    const LS = {
+      entries: "milk-entries-v2",
+      prefs: "milk-prefs-v2",
+      paid: "milk-paid-v2",          // monthly paid map for Summary
+      payments: "milk-payments-v1",  // payment log for Balance (array of {date, amount})
+      manualPaid: "milk-manual-paid" // manual override total paid for Balance
+    };
+
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+    const today = () => new Date().toISOString().slice(0,10);
+    const monthKey = (d) => (d||today()).slice(0,7); // YYYY-MM
+    const toMoney = (n) => "₹" + (Number(n)||0).toFixed(2);
+
+    function ripple(e){
+      const rect = e.currentTarget.getBoundingClientRect();
+      const circle = document.createElement("span");
+      const size = Math.max(rect.width, rect.height);
+      circle.className = "ripple";
+      circle.style.width = circle.style.height = size + "px";
+      circle.style.left = (e.clientX - rect.left - size/2)+"px";
+      circle.style.top = (e.clientY - rect.top - size/2)+"px";
+      e.currentTarget.appendChild(circle);
+      setTimeout(()=>circle.remove(), 600);
+    }
+
+    // Data access
+    const getEntries = () => JSON.parse(localStorage.getItem(LS.entries)||"[]");
+    const setEntries = (a) => localStorage.setItem(LS.entries, JSON.stringify(a));
+    const getPrefs = () => JSON.parse(localStorage.getItem(LS.prefs)||"{}");
+    const setPrefs = (p) => localStorage.setItem(LS.prefs, JSON.stringify(p));
+    const getPaid = () => JSON.parse(localStorage.getItem(LS.paid)||"{}");
+    const setPaid = (o) => localStorage.setItem(LS.paid, JSON.stringify(o));
+    const getPayments = () => JSON.parse(localStorage.getItem(LS.payments)||"[]");
+    const setPayments = (a) => localStorage.setItem(LS.payments, JSON.stringify(a));
+    const getManualPaid = () => Number(localStorage.getItem(LS.manualPaid)||"");
+    const setManualPaid = (n) => localStorage.setItem(LS.manualPaid, String(n));
+    const clearManualPaid = () => localStorage.removeItem(LS.manualPaid);
+
+    // Views
+    const views = ["home","balance","history","summary","settings"];
+    document.querySelectorAll(".tab").forEach(b=>{
+      b.addEventListener("click",(e)=>{
+        ripple(e);
+        const v = b.dataset.view;
+        document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.view===v));
+        views.forEach(id=>{
+          const el = $("view-"+id);
+          if(!el) return;
+          el.style.display = (id===v) ? "block" : "none";
+        });
+        if(v==="summary") renderSummary();
+        if(v==="history") renderHistory();
+        if(v==="settings") renderSettings();
+        if(v==="balance") renderBalance();
+      });
+    });
+
+    // Initialize defaults
+    function init(){
+      if($("date")) $("date").value = today();
+      if($("histMonth")) $("histMonth").value = monthKey();
+      if($("sumMonth")) $("sumMonth").value = monthKey();
+      if($("came")) { $("came").addEventListener("change", toggleLiters); toggleLiters(); }
+
+      // Ripple binds
+      ["saveBtn","quickAbsentBtn","savePrefsBtn","exportBtn","shareBtn","summaryFab","resetBtn","resetMonthBtn","addPaymentBtn","saveManualBtn","clearManualBtn","clearPaymentsBtn"].forEach(id=>{
+        const el = $(id); if(!el) return; el.addEventListener("click", ripple);
+      });
+
+      // Action binds
+      $("saveBtn")?.addEventListener("click", saveEntry);
+      $("quickAbsentBtn")?.addEventListener("click", ()=>{ $("came").value="no"; saveEntry(); });
+      $("savePrefsBtn")?.addEventListener("click", savePrefs);
+      $("exportBtn")?.addEventListener("click", exportCSV);
+      $("shareBtn")?.addEventListener("click", shareSummary);
+      $("summaryFab")?.addEventListener("click", ()=>{ document.querySelector('[data-view="summary"]').click(); });
+      $("resetBtn")?.addEventListener("click", resetAll);
+      $("resetMonthBtn")?.addEventListener("click", clearCurrentMonth);
+      $("histMonth")?.addEventListener("input", renderHistory);
+      $("sumMonth")?.addEventListener("input", renderSummary);
+      $("paid")?.addEventListener("input", renderSummary);
+      $("jumpDate")?.addEventListener("input", ()=>{
+        const d = $("jumpDate").value; if(!d) return;
+        editEntryPrompt(d);
+      });
+
+      // Balance binds
+      $("addPaymentBtn")?.addEventListener("click", addPayment);
+      $("saveManualBtn")?.addEventListener("click", ()=>{
+        const val = Number($("manualPaid").value||0);
+        if(!(val>=0)) return alert("Enter a valid amount.");
+        setManualPaid(val); renderBalance();
+      });
+      $("clearManualBtn")?.addEventListener("click", ()=>{ clearManualPaid(); $("manualPaid").value=""; renderBalance(); });
+      $("clearPaymentsBtn")?.addEventListener("click", clearPayments);
+
+      // Prefs bootstrap
+      const prefs = getPrefs();
+      if(!prefs.rate){
+        setTimeout(()=>{ document.querySelector('[data-view="settings"]').click(); }, 300);
+      }
+      renderSettings();
+      renderHistory();
+      renderSummary();
+    }
+
+    function toggleLiters(){
+      const show = $("came").value==="yes";
+      $("litersWrap").style.display = show ? "block" : "none";
+      if(show){
+        const prefs = getPrefs();
+        $("liters").value = prefs.defaultLiters || 1;
+      }
+    }
+
+    // Save entry
+    function saveEntry(){
+      const date = $("date").value || today();
+      const came = $("came").value==="yes";
+      const prefs = getPrefs();
+      const rate = Number(prefs.rate || 0);
+      if(rate<=0){ alert("Set price per liter in Settings first."); return; }
+
+      let liters = 0;
+      if(came){
+        liters = Number($("liters").value || 0);
+        if(liters<=0){ alert("Enter valid liters."); return; }
+      }
+
+      const entries = getEntries();
+      const idx = entries.findIndex(e=>e.date===date);
+      const record = { date, came, liters, rateOnDay: rate };
+      if(idx>=0) entries[idx] = record; else entries.push(record);
+      entries.sort((a,b)=>a.date.localeCompare(b.date));
+      setEntries(entries);
+
+      flashSaved(came);
+      $("date").value = today();
+      renderHistory();
+      renderSummary();
+      renderBalance(); // keep balance up to date
+    }
+
+    function flashSaved(came){
+      const msg = document.createElement("div");
+      msg.className = "card";
+      msg.style.position="fixed"; msg.style.left="50%"; msg.style.bottom="90px";
+      msg.style.transform="translateX(-50%)"; msg.style.minWidth="220px"; msg.style.textAlign="center";
+      msg.innerHTML = came
+        ? `<span class="status-chip chip-green">Saved · Came</span>`
+        : `<span class="status-chip chip-red">Saved · Absent</span>`;
+      document.body.appendChild(msg);
+      setTimeout(()=>{ msg.style.opacity=".0"; msg.style.transform="translate(-50%, 20px)"; }, 700);
+      setTimeout(()=>msg.remove(), 1050);
+    }
+
+    // History render + edit
+    function renderHistory(){
+      const m = $("histMonth").value || monthKey();
+      $("histMonth").value = m;
+      const rowsEl = $("histRows");
+      if(!rowsEl) return;
+      rowsEl.innerHTML = "";
+      const entries = getEntries().filter(e=>monthKey(e.date)===m);
+      let total=0, cameCount=0, absentCount=0;
+      for(const e of entries){
+        const cost = e.came ? e.liters * e.rateOnDay : 0;
+        total += cost;
+        if(e.came) cameCount++; else absentCount++;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${e.date}</td>
+          <td>${e.came ? '<span class="day-badge came">Came</span>' : '<span class="day-badge absent">Absent</span>'}</td>
+          <td>${e.came ? e.liters : '-'}</td>
+          <td>${toMoney(cost)}</td>
+          <td><button class="ghost" data-edit="${e.date}">Edit</button></td>
+        `;
+        rowsEl.appendChild(tr);
+      }
+      $("histTotal").textContent = toMoney(total);
+      $("histInfo").textContent = entries.length
+        ? `Showing ${m}. Came: ${cameCount} · Absent: ${absentCount}`
+        : "No entries for this month yet.";
+
+      rowsEl.querySelectorAll("button[data-edit]").forEach(b=>{
+        b.addEventListener("click", (ev)=>{
+          ripple(ev);
+          editEntryPrompt(b.dataset.edit);
+        });
+      });
+    }
+
+    function editEntryPrompt(d){
+      const entries = getEntries();
+      const idx = entries.findIndex(e=>e.date===d);
+      const existing = idx>=0 ? entries[idx] : { date:d, came:false, liters:0, rateOnDay:getPrefs().rate||0 };
+      const came = confirm(`Edit ${d}:\nOK = Came, Cancel = Absent`);
+      if(came){
+        let liters = prompt("Liters delivered:", existing.liters || getPrefs().defaultLiters || 1);
+        if(liters===null) return;
+        liters = Number(liters);
+        if(!(liters>0)) return alert("Invalid liters.");
+        entries[idx>=0?idx:entries.length] = { date:d, came:true, liters, rateOnDay: existing.rateOnDay||getPrefs().rate||0 };
+      }else{
+        entries[idx>=0?idx:entries.length] = { date:d, came:false, liters:0, rateOnDay: existing.rateOnDay||getPrefs().rate||0 };
+      }
+      if(idx<0) entries.sort((a,b)=>a.date.localeCompare(b.date));
+      setEntries(entries);
+      renderHistory();
+      renderSummary();
+      renderBalance();
+    }
+
+    // Summary
+    function renderSummary(){
+      const m = $("sumMonth").value || monthKey();
+      $("sumMonth").value = m;
+      const entries = getEntries().filter(e=>monthKey(e.date)===m);
+      const paidMap = getPaid();
+      const paid = Number($("paid").value || paidMap[m] || 0);
+
+      let totalLiters = 0, totalCost = 0;
+      const absent = [];
+      for(const e of entries){
+        if(e.came){ totalLiters += e.liters; totalCost += e.liters * e.rateOnDay; }
+        else { absent.push(e.date); }
+      }
+      const due = Math.max(0, totalCost - paid);
+
+      countUp($("tLiters"), totalLiters, 0);
+      countUpMoney($("tCost"), totalCost, 0);
+      countUpMoney($("tDue"), due, 0);
+
+      $("litersBar").style.width = entries.length ? Math.min(100, (totalLiters/(entries.length*(getPrefs().defaultLiters||1)||1))*100) + "%" : "0%";
+      $("costBar").style.width = entries.length ? Math.min(100, (totalCost/((entries.length*(getPrefs().defaultLiters||1)*(getPrefs().rate||1))||1))*100) + "%" : "0%";
+      $("dueBar").style.width = totalCost ? Math.min(100, (due/totalCost)*100) + "%" : "0%";
+
+      const container = $("absentList"); container.innerHTML = "";
+      if(absent.length===0){ container.innerHTML = `<div class="muted">No absences this month.</div>`; }
+      else{
+        absent.forEach(d=>{
+          const el = document.createElement("span");
+          el.className="day-badge absent";
+          el.textContent = d;
+          container.appendChild(el);
+          container.appendChild(document.createTextNode(" "));
+        });
+      }
+
+      paidMap[m] = paid;
+      setPaid(paidMap);
+    }
+
+    // Balance
+    function renderBalance(){
+      // Prefill manual paid if exists
+      const manual = getManualPaid();
+      $("manualPaid").value = Number.isFinite(manual) && manual>=0 ? manual : "";
+
+      // Compute totals
+      const entries = getEntries();
+      let totalCostAll = 0;
+      for(const e of entries){ if(e.came) totalCostAll += e.liters * e.rateOnDay; }
+
+      const payments = getPayments();
+      const sumPayments = payments.reduce((s,p)=>s+Number(p.amount||0),0);
+      const totalPaidUsed = Number.isFinite(manual) && manual>=0 ? manual : sumPayments;
+
+      // Update UI
+      countUpMoney($("balTotalPaid"), totalPaidUsed, parseMoneyText($("balTotalPaid").textContent));
+      countUpMoney($("balTotalCost"), totalCostAll, parseMoneyText($("balTotalCost").textContent));
+
+      const diff = totalPaidUsed - totalCostAll;
+      const verdictEl = $("balVerdict");
+      const hintEl = $("balHint");
+      if(diff > 0){
+        verdictEl.style.color = "#216a35";
+        countUpMoney(verdictEl, diff, parseMoneyText(verdictEl.textContent));
+        hintEl.textContent = "He owes you the above amount.";
+      }else if(diff < 0){
+        verdictEl.style.color = "#7a2d2d";
+        countUpMoney(verdictEl, Math.abs(diff), parseMoneyText(verdictEl.textContent));
+        hintEl.textContent = "You owe him the above amount.";
+      }else{
+        verdictEl.style.color = "#3B2F2F";
+        countUpMoney(verdictEl, 0, parseMoneyText(verdictEl.textContent));
+        hintEl.textContent = "All settled.";
+      }
+
+      // Render payments list
+      const list = $("paymentsList");
+      if(!payments.length){
+        list.innerHTML = "No payments yet.";
+      }else{
+        const frag = document.createDocumentFragment();
+        payments.slice().reverse().forEach((p, idx)=>{
+          const item = document.createElement("div");
+          item.className = "center";
+          item.innerHTML = `
+            <span class="day-badge">${p.date}</span>
+            <span class="right" style="font-weight:700">${toMoney(p.amount)}</span>
+            <button class="ghost" data-del="${payments.length-1-idx}" style="width:auto">Delete</button>
+          `;
+          frag.appendChild(item);
+        });
+        list.innerHTML = "";
+        list.appendChild(frag);
+        list.querySelectorAll("button[data-del]").forEach(btn=>{
+          btn.addEventListener("click",(ev)=>{
+            ripple(ev);
+            const i = Number(btn.dataset.del);
+            const arr = getPayments();
+            arr.splice(i,1);
+            setPayments(arr);
+            renderBalance();
+          });
+        });
+      }
+    }
+
+    function addPayment(){
+      const amt = Number(($("paymentAmount").value||"").trim());
+      if(!(amt>0)) return alert("Enter a valid payment amount.");
+      const payments = getPayments();
+      payments.push({ date: today(), amount: amt });
+      setPayments(payments);
+      $("paymentAmount").value = "";
+      renderBalance();
+    }
+    function clearPayments(){
+      if(!confirm("Clear ALL payment records?")) return;
+      setPayments([]);
+      renderBalance();
+    }
+
+    function parseMoneyText(txt){
+      const n = Number(String(txt||"").replace(/[^\d.-]/g,""));
+      return Number.isFinite(n)? n : 0;
+    }
+
+    // Animations
+    function countUp(el, to, from=0, dur=600){
+      const start = performance.now();
+      function step(t){
+        const k = Math.min(1, (t-start)/dur);
+        const v = from + (to-from)*ease(k);
+        el.textContent = v.toFixed(1).replace(/\.0$/,"");
+        if(k<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function countUpMoney(el, to, from=0, dur=700){
+      const start = performance.now();
+      function step(t){
+        const k = Math.min(1, (t-start)/dur);
+        const v = from + (to-from)*ease(k);
+        el.textContent = toMoney(v);
+        if(k<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    function ease(x){ return 1 - Math.pow(1 - x, 3); } // easeOutCubic
+
+    // Settings
+    function renderSettings(){
+      const p = getPrefs();
+      if($("rate")) $("rate").value = p.rate || "";
+      if($("defaultLiters")) $("defaultLiters").value = p.defaultLiters || 1;
+    }
+    function savePrefs(){
+      const rate = Number($("rate").value || 0);
+      const defaultLiters = Number($("defaultLiters").value || 1);
+      if(!(rate>0)) return alert("Enter a valid rate per liter.");
+      setPrefs({ rate, defaultLiters });
+      alert("Settings saved.");
+      renderSummary();
+      renderBalance();
+    }
+
+    // Export + Share
+    function exportCSV(){
+      const m = $("sumMonth").value || monthKey();
+      const entries = getEntries().filter(e=>monthKey(e.date)===m);
+      const rows = [["Date","Came","Liters","Rate","Cost"]];
+      let total=0;
+      for(const e of entries){
+        const cost = e.came ? e.liters*e.rateOnDay : 0;
+        total+=cost;
+        rows.push([e.date, e.came?"Yes":"No", e.came?e.liters:"", e.rateOnDay, cost.toFixed(2)]);
+      }
+      rows.push(["","","","Total", total.toFixed(2)]);
+      const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], {type:"text/csv"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `milk_${m}.csv`;
+      a.click();
+    }
+
+    async function shareSummary(){
+      const m = $("sumMonth").value || monthKey();
+      const paidMap = getPaid(); const paid = Number(paidMap[m]||$("paid").value||0);
+      const entries = getEntries().filter(e=>monthKey(e.date)===m);
+      let totalLiters=0,totalCost=0; const absent=[];
+      for(const e of entries){
+        if(e.came){ totalLiters+=e.liters; totalCost+=e.liters*e.rateOnDay; } else absent.push(e.date);
+      }
+      const due = Math.max(0,totalCost - paid);
+      const text = `Milk Summary (${m})
+Total liters: ${totalLiters.toFixed(1)}
+Total cost: ₹${totalCost.toFixed(2)}
+Paid: ₹${paid.toFixed(2)}
+Due: ₹${due.toFixed(2)}
+Absent days: ${absent.length?absent.join(", "):"None"}`;
+      if(navigator.share){
+        try{ await navigator.share({ text, title:"Milk Summary" }); }catch{}
+      }else{
+        try{ await navigator.clipboard.writeText(text); alert("Summary copied to clipboard."); }catch{ alert("Copy failed. Export CSV instead."); }
+      }
+    }
+
+    // Reset
+    function resetAll(){
+      if(!confirm("Reset ALL data (entries, payments, settings)?")) return;
+      localStorage.removeItem(LS.entries);
+      localStorage.removeItem(LS.prefs);
+      localStorage.removeItem(LS.paid);
+      localStorage.removeItem(LS.payments);
+      localStorage.removeItem(LS.manualPaid);
+      location.reload();
+    }
+    function clearCurrentMonth(){
+      const m = monthKey();
+      if(!confirm(`Clear entries for ${m}?`)) return;
+      const kept = getEntries().filter(e=>monthKey(e.date)!==m);
+      setEntries(kept);
+      const paid = getPaid(); delete paid[m]; setPaid(paid);
+      renderHistory(); renderSummary(); renderBalance();
+      alert("Current month cleared.");
+    }
+
+    // Boot
+    init();
+  </script>
+</body>
+</html>
